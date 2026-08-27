@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A comparative analysis of information categories, lexical features, and emotions in 43,403 cross-disaster tweets.">
+  <title>Cross-disaster Twitter Discourse | Mengyun Yang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/project-report.css">
+</head>
+<body>
+  <a class="skip-link" href="#report">Skip to report</a>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="wordmark" href="../index.html#top"><span class="wordmark-dot" aria-hidden="true"></span>Mengyun Yang</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html#research">Research</a><a href="../index.html#projects">Projects</a><a href="../index.html#methods">Methods</a><a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="report" class="report-main">
+    <section class="report-hero">
+      <div class="container">
+        <p class="report-breadcrumb"><a href="../index.html#projects">Selected projects</a> / Cross-disaster Twitter discourse</p>
+        <div class="report-hero-grid">
+          <div><p class="report-kicker">Crisis communication · Natural language processing</p><h1>Cross-disaster Twitter discourse</h1><p class="report-deck">A comparative analysis of how disaster type shapes humanitarian information, vocabulary, and emotion on social media.</p></div>
+          <dl class="report-facts">
+            <div><dt>Data</dt><dd>43,403 English tweets</dd></div><div><dt>Scope</dt><dd>11 disasters · 39 source files</dd></div><div><dt>Methods</dt><dd>TF-IDF · LDA · NRC · chi-square residuals</dd></div><div><dt>Tools</dt><dd>R · HumAID v1.0</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-section">
+      <div class="container report-layout"><p class="report-label">Research focus</p><div class="report-content"><h2>Do different hazards produce different communication needs?</h2><p class="report-lead">Disaster tweets are not a single genre. A sudden earthquake, a forecast hurricane, a spreading wildfire, and a sustained flood create different operational timelines—and potentially different public information priorities.</p><div class="research-questions"><div><span>RQ1</span><p>Do natural disasters differ significantly in the distribution of humanitarian information categories?</p></div><div><span>RQ2</span><p>Do disaster types exhibit distinguishable lexical features in public communication?</p></div><div><span>RQ3</span><p>Do humanitarian information categories show different emotional profiles?</p></div></div></div></div>
+    </section>
+
+    <section class="report-section">
+      <div class="container report-layout"><p class="report-label">Data &amp; methods</p><div class="report-content"><h2>From labelled crisis tweets to comparable hazard profiles</h2><p>The analysis uses the HumAID v1.0 corpus, a manually annotated collection of English-language tweets from major natural disasters. Eleven events were grouped into earthquake, hurricane, flood, and wildfire families. The workflow retained humanitarian labels while standardising text for cross-disaster comparison.</p><div class="method-pipeline"><div class="method-step"><span>01</span><h3>Prepare corpus</h3><p>Combine 39 files, remove noise, normalise text, and retain event and humanitarian labels.</p></div><div class="method-step"><span>02</span><h3>Compare categories</h3><p>Estimate how information-category shares vary across hazard families.</p></div><div class="method-step"><span>03</span><h3>Model language</h3><p>Use TF-IDF and LDA to surface disaster-specific vocabulary and latent themes.</p></div><div class="method-step"><span>04</span><h3>Profile emotion</h3><p>Map NRC emotions and interpret chi-square standardized residuals by class.</p></div></div></div></div>
+    </section>
+
+    <section class="report-section">
+      <div class="container report-layout"><p class="report-label">Results</p><div class="report-content"><h2>Communication patterns follow the physical timeline of a disaster</h2><div class="metric-strip"><div class="metric"><strong>15.6%</strong><span>injury or death reports in earthquake discourse</span></div><div class="metric"><strong>16.1%</strong><span>infrastructure-damage reports in hurricane discourse</span></div><div class="metric"><strong>17.0%</strong><span>displacement and evacuation reports in wildfire discourse</span></div></div><div class="finding-list"><article class="finding"><h3>Sudden hazards centre immediate impact</h3><p>Earthquake language foregrounded collapse, injury, death, aftershocks, rescue and entrapment—consistent with limited warning time and urgent information gaps.</p></article><article class="finding"><h3>Forecast hazards mix preparation and impact</h3><p>Hurricane discourse combined warnings and event-specific location names with relief needs and infrastructure damage; wildfire discourse concentrated on evacuation logistics and local coordination.</p></article><article class="finding"><h3>Sustained hazards become coordination spaces</h3><p>Flood tweets converged strongly on rescue and volunteering, reflecting extended disruption and ongoing resource coordination.</p></article><article class="finding"><h3>Emotion is tied to information function</h3><p>Emotion distributions differed significantly across humanitarian classes (χ² = 16,684, p &lt; .001): fear was overrepresented in caution and evacuation, trust in rescue and support, and anger, disgust and sadness in infrastructure-damage reports.</p></article></div><div class="report-note"><p><strong>Interpretation.</strong> The findings support hazard-sensitive crisis monitoring: classification systems should not assume that the same signals carry equal importance across every disaster type.</p></div></div></div>
+    </section>
+
+    <section class="report-section">
+      <div class="container report-layout"><p class="report-label">Limitations</p><div class="report-content"><h2>What this analysis cannot establish</h2><p>NRC relies on lexical matching and can miss sarcasm, negation, context and multimodal cues. The corpus represents specific historical events between 2016 and 2019, which limits broader generalisation. The design analyses text and humanitarian labels rather than retweet networks or diffusion pathways.</p><div class="source-list"><a class="source-link" href="https://crisisnlp.qcri.org/humaid_dataset" target="_blank" rel="noopener"><span>HumAID dataset and documentation</span><span aria-hidden="true">↗</span></a></div></div></div>
+    </section>
+    <div class="container report-nav"><a href="../index.html#projects">← Back to all projects</a><a href="facebook-social-circles.html">Next report: Facebook social circles →</a></div>
+  </main>
+  <footer class="footer"><div class="container"><span>© <span id="year"></span> Mengyun Yang</span><span>Research portfolio · Hong Kong</span></div></footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
