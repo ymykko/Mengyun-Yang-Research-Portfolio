@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classroom friendships and academic engagement · Code demo | Mengyun Yang</title><link rel="stylesheet" href="../assets/css/styles.css"><link rel="stylesheet" href="../assets/css/project-report.css">
+<style>.demo{max-width:54rem;margin:auto;padding:3rem 1.25rem}.demo h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12}.demo h2{font-size:1.55rem;margin:2rem 0 .6rem}.demo p{margin:1rem 0}.demo pre{background:#10293b;color:#f4f1e9;overflow:auto;padding:1.1rem;line-height:1.65;font-size:.875rem;border-radius:.4rem}.demo figure{margin:1rem 0}.demo figcaption{font-size:.88rem}</style></head>
+<body><main class="demo"><a href="../index.html#research">← Research portfolio</a><p class="project-type">R code demo · Synthetic data</p><h1>Classroom friendships and academic engagement</h1><h2>How does a student&#x27;s engagement compare with the average among their friends?</h2><p>In my part of the capstone, I built within-class friendship networks from nominations and used network maps and Moran scatterplots to examine engagement. This six-student example shows how I computed the peer average for the scatterplot.</p><pre tabindex="0"><code># Example students and directed nominations within one classroom
+score &lt;- c(A = -1.2, B = -0.6, C = 0.2, D = 0.9, E = 1.1, F = -0.4)
+ties &lt;- data.frame(from = c(&quot;A&quot;,&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;,&quot;E&quot;,&quot;F&quot;,&quot;A&quot;),
+                   to   = c(&quot;B&quot;,&quot;F&quot;,&quot;C&quot;,&quot;D&quot;,&quot;E&quot;,&quot;C&quot;,&quot;B&quot;,&quot;outside&quot;))
+ties &lt;- subset(ties, from %in% names(score) &amp; to %in% names(score) &amp; from != to)
+adj &lt;- matrix(0, length(score), length(score), dimnames = list(names(score), names(score)))
+adj[cbind(as.character(ties$from), as.character(ties$to))] &lt;- 1
+adj &lt;- (adj + t(adj)) &gt; 0  # collapse reciprocal nominations
+connected &lt;- rowSums(adj) &gt; 0
+peer_mean &lt;- drop(adj[connected, , drop = FALSE] %*% score) / rowSums(adj)[connected]
+own &lt;- score[connected]
+plot(own, peer_mean, pch = 19, col = &quot;#17617a&quot;,
+     xlab = &quot;Student engagement (standardised)&quot;, ylab = &quot;Mean engagement of friends&quot;,
+     main = &quot;Engagement within friendship ties&quot;)
+abline(v = mean(own), h = mean(peer_mean), lty = 3, col = &quot;grey55&quot;)
+text(own, peer_mean, labels = names(own), pos = 2)
+print(round(peer_mean, 2))</code></pre><figure><img src="../assets/research/classroom-demo.png" width="940" height="600" style="max-width:100%;height:auto" alt="Six fictional students plotted by their own engagement and the average among friends."><figcaption>Each letter identifies a fictional student.</figcaption></figure><h2>Reading the output</h2><p>Student A nominates B and F. Their scores average −0.50, which gives A its vertical position. The dotted lines mark the sample means. Each point represents one student; the plot describes association.</p></main></body></html>

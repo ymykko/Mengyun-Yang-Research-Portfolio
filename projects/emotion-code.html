@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emotion words in disaster messages · Code demo | Mengyun Yang</title><link rel="stylesheet" href="../assets/css/styles.css"><link rel="stylesheet" href="../assets/css/project-report.css">
+<style>.demo{max-width:54rem;margin:auto;padding:3rem 1.25rem}.demo h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12}.demo h2{font-size:1.55rem;margin:2rem 0 .6rem}.demo p{margin:1rem 0}.demo pre{background:#10293b;color:#f4f1e9;overflow:auto;padding:1.1rem;line-height:1.65;font-size:.875rem;border-radius:.4rem}.demo figure{margin:1rem 0}.demo figcaption{font-size:.88rem}</style></head>
+<body><main class="demo"><a href="../index.html#projects">← Research portfolio</a><p class="project-type">R code demo · Synthetic data</p><h1>Emotion words in disaster messages</h1><h2>How does emotion vocabulary vary across humanitarian message categories?</h2><p>My emotion-analysis component matched tokens to NRC emotion categories, counted matches and normalised within each message category. This example uses five invented tokens and a three-word dictionary to show the denominator.</p><pre tabindex="0"><code># Illustrative tokens and a miniature, hand-labelled dictionary
+tokens &lt;- data.frame(category = c(&quot;damage&quot;,&quot;damage&quot;,&quot;aid&quot;,&quot;aid&quot;,&quot;aid&quot;),
+                     word = c(&quot;afraid&quot;,&quot;afraid&quot;,&quot;hope&quot;,&quot;trust&quot;,&quot;afraid&quot;))
+key &lt;- data.frame(word = c(&quot;afraid&quot;,&quot;hope&quot;,&quot;trust&quot;),
+                  emotion = c(&quot;fear&quot;,&quot;anticipation&quot;,&quot;trust&quot;))
+matched &lt;- merge(tokens, key, by = &quot;word&quot;)
+counts &lt;- xtabs(~ category + emotion, matched)
+round(prop.table(counts, margin = 1), 2)</code></pre><h2>Reading the output</h2><p>Fear accounts for two of two matches in damage messages and one of three in aid messages. These are shares of matched emotion labels. In the full lexicon a token can match several labels.</p></main></body></html>

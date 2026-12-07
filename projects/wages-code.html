@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparing earnings ratios around 2014 · Code demo | Mengyun Yang</title><link rel="stylesheet" href="../assets/css/styles.css"><link rel="stylesheet" href="../assets/css/project-report.css">
+<style>.demo{max-width:54rem;margin:auto;padding:3rem 1.25rem}.demo h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12}.demo h2{font-size:1.55rem;margin:2rem 0 .6rem}.demo p{margin:1rem 0}.demo pre{background:#10293b;color:#f4f1e9;overflow:auto;padding:1.1rem;line-height:1.65;font-size:.875rem;border-radius:.4rem}.demo figure{margin:1rem 0}.demo figcaption{font-size:.88rem}</style></head>
+<body><main class="demo"><a href="../index.html#projects">← Research portfolio</a><p class="project-type">Python code demo · Synthetic data</p><h1>Comparing earnings ratios around 2014</h1><h2>How is a change relative to the reference year calculated?</h2><p>Our project notebook used 2013 as the reference for the Korea–Japan event-study comparison. This Python example isolates that comparison with invented earnings ratios and displays it in percentage points.</p><pre tabindex="0"><code># Invented female-to-male earnings ratios, with 2013 as reference
+ratios = {
+    2012: {&quot;Japan&quot;: 0.73, &quot;Korea&quot;: 0.60},
+    2013: {&quot;Japan&quot;: 0.74, &quot;Korea&quot;: 0.61},
+    2014: {&quot;Japan&quot;: 0.75, &quot;Korea&quot;: 0.63},
+    2015: {&quot;Japan&quot;: 0.76, &quot;Korea&quot;: 0.65},
+}
+def difference(year):
+    return ratios[year][&quot;Korea&quot;] - ratios[year][&quot;Japan&quot;]
+
+for year in ratios:
+    change_pp = 100 * (difference(year) - difference(2013))
+    print(f&quot;{year - 2014:+d} years: {change_pp:+.1f} pp&quot;)</code></pre><h2>Reading the output</h2><p>The example country difference moves from −13 percentage points in 2013 to −11 in 2015, a relative change of +2 points. The report gives the estimates from the actual ILOSTAT series.</p></main></body></html>

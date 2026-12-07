@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Friendship ties and social circles · Code demo | Mengyun Yang</title><link rel="stylesheet" href="../assets/css/styles.css"><link rel="stylesheet" href="../assets/css/project-report.css">
+<style>.demo{max-width:54rem;margin:auto;padding:3rem 1.25rem}.demo h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12}.demo h2{font-size:1.55rem;margin:2rem 0 .6rem}.demo p{margin:1rem 0}.demo pre{background:#10293b;color:#f4f1e9;overflow:auto;padding:1.1rem;line-height:1.65;font-size:.875rem;border-radius:.4rem}.demo figure{margin:1rem 0}.demo figcaption{font-size:.88rem}</style></head>
+<body><main class="demo"><a href="../index.html#projects">← Research portfolio</a><p class="project-type">R code demo · Synthetic data</p><h1>Friendship ties and social circles</h1><h2>Do friends in the same circle also share more neighbours?</h2><p>Our group compared the neighbourhood overlap of friendship pairs in the SNAP network. This simplified example uses five fictional users, two circles and one circle membership per user.</p><pre tabindex="0"><code># Synthetic undirected friendships and two named circles
+edges &lt;- rbind(c(&quot;A&quot;,&quot;B&quot;), c(&quot;A&quot;,&quot;C&quot;), c(&quot;B&quot;,&quot;C&quot;), c(&quot;C&quot;,&quot;D&quot;), c(&quot;D&quot;,&quot;E&quot;))
+circle &lt;- c(A=&quot;blue&quot;, B=&quot;blue&quot;, C=&quot;blue&quot;, D=&quot;gold&quot;, E=&quot;gold&quot;)
+neighbors &lt;- function(v) union(edges[edges[,1]==v, 2], edges[edges[,2]==v, 1])
+overlap &lt;- function(pair) {
+  a &lt;- neighbors(pair[1])
+  b &lt;- neighbors(pair[2])
+  length(intersect(a,b)) / length(union(a,b))
+}
+score &lt;- apply(edges, 1, overlap)
+shared &lt;- circle[edges[,1]] == circle[edges[,2]]
+tapply(score, ifelse(shared, &quot;within&quot;, &quot;across&quot;), mean)</code></pre><h2>Reading the output</h2><p>A and B share neighbour C. Their combined neighbour set contains A, B and C, giving a Jaccard score of 1/3. Averaging across the example gives 0.208 within circles and 0 across circles.</p></main></body></html>
